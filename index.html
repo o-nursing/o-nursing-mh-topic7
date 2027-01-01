@@ -410,7 +410,17 @@ document.addEventListener('DOMContentLoaded',function(){
     b.classList.add('on'); document.getElementById('tq-custom').value=''; });});
 });
 </script>
-</head>
+<style>
+#flashcard .fc-front{padding:0;display:flex;justify-content:flex-start;align-items:stretch;text-align:left;background:#fff;border-radius:15px;overflow:auto}
+#flashcard #fc-qnum{margin:0;background:#682039;color:white;border-bottom:4px solid #c5a05c;direction:rtl;font:bold 17px Tahoma;padding:19px;text-align:right}
+#flashcard #fc-qtitle{font:bold 24px/1.45 Georgia;color:#292339;padding:32px 24px 10px;overflow-wrap:anywhere}
+#flashcard .tap-hint{align-self:flex-start;margin:14px 20px;background:#77253e;color:#fff;border:none;font:16px Tahoma;border-radius:9px;padding:12px 17px;cursor:pointer}
+#flashcard #fc-src{order:4;margin:8px 18px 18px;text-align:right}
+#flashcard .ans-box p,.written p{font:17px/1.65 Arial;white-space:pre-line}
+#flashcard .ans-box p[dir=rtl]{border-top:1px solid #d7b772;padding-top:10px;text-align:right}
+.written{margin:12px auto;padding:14px;background:#fffaf4;border:1px solid #dbc7ab;border-radius:12px;color:#422e36;max-width:960px}
+.written summary{cursor:pointer;color:#76213b;font:bold 16px/1.6 Arial}.written details{padding:12px;border-top:1px solid #dccca9}.written p{color:#302d34}
+</style></head>
 <body>
 
 <div class="bg-pulse">
@@ -452,7 +462,7 @@ document.addEventListener('DOMContentLoaded',function(){
   <!-- =============== HOME =============== -->
   <section id="screen-home" class="screen active">
     <div class="wrap">
-      <div id="home" class="home-layout">
+      <details class="written"><summary>إجابات المقالي في المذكرة ‌ · ‌ ص 50 ‌ · ‌ س١٣ وس١٤</summary><details dir="ltr"><summary>13. List the four Human Rights Act Articles of particular relevance when a person&#x27;s freedoms are restricted, and state what each protects.</summary><p>Article 2 protects life. Article 3 prohibits torture and inhuman or degrading treatment. Article 5 protects liberty and security. Article 8 protects private and family life.</p><small>Memo pp. 47</small></details><details dir="ltr"><summary>14. What does the Mental Capacity Act presume about individuals, and what four abilities does capacity require?</summary><p>Capacity is presumed. The four abilities are to understand relevant information, retain it, use or weigh it and communicate a decision.</p><small>Memo pp. 47-48</small></details></details><div id="home" class="home-layout">
       <aside class="tq-side" id="tq-side">
         <span class="sel-count" id="sel-count">4 أقسام محددة</span>
         <div class="tq-group"><div class="tq-label">نوع الاختبار</div>
@@ -638,10 +648,7 @@ document.addEventListener('DOMContentLoaded',function(){
             <div class="qnum" id="fc-qnum">Q1</div>
             <div class="qtitle" id="fc-qtitle">Question</div>
             <div class="fc-src" id="fc-src"></div>
-            <div class="tap-hint">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4v6h6M20 20v-6h-6"/><path d="M4 10a8 8 0 0114-5M20 14a8 8 0 01-14 5"/></svg>
-              دوس على الكارت عشان تشوف الإجابة
-            </div>
+            <button type="button" class="tap-hint">اعرض الإجابة</button>
           </div>
           <div class="fc-face fc-back" id="fc-answer"></div>
         </div>
@@ -832,9 +839,9 @@ const QUESTIONS = [
    "Doctors against nurses."
   ],
   "correct": 0,
-  "hint": "This question comes from the topic question page in the memo — think about which section it tests before you choose.",
-  "explain": "الممرضة توازن بين استقلالية المريض وإدارة المخاطر.",
-  "src": "Transferred from the memo — Topic 7 question page (Q4)"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.46 | PDF p.47",
+  "explain": "This does not mean that a mental health user does not have rights — it is quite the opposite — and on this basis it is important that the mental health nurse knows how to balance autonomy against managing risk. (Memo p.46 | PDF p.47)",
+  "src": "Memo p.46 | PDF p.47"
  },
  {
   "id": "T7-MCQ-Q5",
@@ -848,9 +855,9 @@ const QUESTIONS = [
    "Avoids all contact with patients."
   ],
   "correct": 0,
-  "hint": "This question comes from the topic question page in the memo — think about which section it tests before you choose.",
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo pp.46-49 | Topic 7",
   "explain": "تفهم التشريعات الحالية وتطبقها بطريقة تحمي الأفراد الضعفاء.",
-  "src": "Transferred from the memo — Topic 7 question page (Q5)"
+  "src": "Memo pp.46-49 | Topic 7"
  },
  {
   "id": "T7-MCQ-Q6",
@@ -864,9 +871,9 @@ const QUESTIONS = [
    "The nurse feels bored."
   ],
   "correct": 1,
-  "hint": "This question comes from the topic question page in the memo — think about which section it tests before you choose.",
-  "explain": "تشارك المعلومات لما مصلحة السلامة والحماية تبقى أهم من السرية.",
-  "src": "Transferred from the memo — Topic 7 question page (Q6)"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.46 | PDF p.47",
+  "explain": "Know when to actively share personal information with others when the interests of safety and protection override the need for confidentiality. (Memo p.46 | PDF p.47)",
+  "src": "Memo p.46 | PDF p.47"
  },
  {
   "id": "T7-MCQ-Q7",
@@ -880,9 +887,9 @@ const QUESTIONS = [
    "The Nursing Act."
   ],
   "correct": 1,
-  "hint": "This question comes from the topic question page in the memo — think about which section it tests before you choose.",
-  "explain": "قانون حقوق الإنسان مثال على إطار قانوني مش خاص بالرعاية النفسية.",
-  "src": "Transferred from the memo — Topic 7 question page (Q7)"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.47 | PDF p.48",
+  "explain": "4. The Human Rights Act (Memo p.47 | PDF p.48)",
+  "src": "Memo p.47 | PDF p.48"
  },
  {
   "id": "T7-MCQ-Q12",
@@ -896,9 +903,9 @@ const QUESTIONS = [
    "Article 8."
   ],
   "correct": 2,
-  "hint": "This question comes from the topic question page in the memo — think about which section it tests before you choose.",
-  "explain": "الحق في الحرية والأمن: المادة 5.",
-  "src": "Transferred from the memo — Topic 7 question page (Q12)"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.47 | PDF p.48",
+  "explain": "The right to liberty and security (Article 5). (Memo p.47 | PDF p.48)",
+  "src": "Memo p.47 | PDF p.48"
  },
  {
   "id": "T7-MCQ-Q13",
@@ -912,9 +919,9 @@ const QUESTIONS = [
    "Article 8."
   ],
   "correct": 3,
-  "hint": "This question comes from the topic question page in the memo — think about which section it tests before you choose.",
-  "explain": "الحق في احترام الحياة الخاصة والعائلية: المادة 8.",
-  "src": "Transferred from the memo — Topic 7 question page (Q13)"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.47 | PDF p.48",
+  "explain": "The right to respect for private and family life (Article 8). (Memo p.47 | PDF p.48)",
+  "src": "Memo p.47 | PDF p.48"
  },
  {
   "id": "T7-MCQ-Q15",
@@ -928,9 +935,9 @@ const QUESTIONS = [
    "Avoid all treatment."
   ],
   "correct": 0,
-  "hint": "This question comes from the topic question page in the memo — think about which section it tests before you choose.",
-  "explain": "أطر قانونية بتدعم الأفراد اللي عندهم مشاكل نفسية شديدة عشان ياخدوا قراراتهم.",
-  "src": "Transferred from the memo — Topic 7 question page (Q15)"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.47 | PDF p.48",
+  "explain": "They will also work with legal frameworks that support individuals with severe mental problems to make decisions. (Memo p.47 | PDF p.48)",
+  "src": "Memo p.47 | PDF p.48"
  },
  {
   "id": "T7-TF-Q17",
@@ -938,9 +945,9 @@ const QUESTIONS = [
   "type": "tf",
   "q": "A mental health service user has no rights.",
   "correct": false,
-  "hint": "This question comes from the topic question page in the memo — think about which section it tests before you choose.",
+  "hint": "Compare the statement with the definition. Check the subject and any words that make it absolute. Memo pp.46-49 | Topic 7",
   "explain": "غلط — العكس تمامًا: مستخدم خدمة الصحة النفسية ليه حقوق.",
-  "src": "Transferred from the memo — Topic 7 question page (Q17)"
+  "src": "Memo pp.46-49 | Topic 7"
  },
  {
   "id": "T7-TF-Q21",
@@ -948,9 +955,9 @@ const QUESTIONS = [
   "type": "tf",
   "q": "Generally, individuals are presumed to have the capacity to make their own decisions.",
   "correct": true,
-  "hint": "This question comes from the topic question page in the memo — think about which section it tests before you choose.",
-  "explain": "صح — الأهلية هي الأصل: يُفترض إن الأفراد قادرين ياخدوا قراراتهم.",
-  "src": "Transferred from the memo — Topic 7 question page (Q21)"
+  "hint": "Compare the statement with the definition. Check the subject and any words that make it absolute. Memo p.47 | PDF p.48",
+  "explain": "Generally individuals are presumed to have the capacity to make their own decisions, such as: (Memo p.47 | PDF p.48)",
+  "src": "Memo p.47 | PDF p.48"
  },
  {
   "id": "T7-TF-Q22",
@@ -958,9 +965,9 @@ const QUESTIONS = [
   "type": "tf",
   "q": "A lack of capacity is always permanent and can never change.",
   "correct": false,
-  "hint": "This question comes from the topic question page in the memo — think about which section it tests before you choose.",
+  "hint": "Compare the statement with the definition. Check the subject and any words that make it absolute. Memo pp.46-49 | Topic 7",
   "explain": "غلط — نقص الأهلية ممكن يكون مؤقت وعابر ويتغير.",
-  "src": "Transferred from the memo — Topic 7 question page (Q22)"
+  "src": "Memo pp.46-49 | Topic 7"
  },
  {
   "id": "T7-TF-Q23",
@@ -968,9 +975,9 @@ const QUESTIONS = [
   "type": "tf",
   "q": "Individuals lacking capacity should where possible be helped to make their decisions.",
   "correct": true,
-  "hint": "This question comes from the topic question page in the memo — think about which section it tests before you choose.",
-  "explain": "صح — اللي معندوش أهلية يتعاون ويتساعد على قد ما يمكن عشان ياخد قراراته بنفسه.",
-  "src": "Transferred from the memo — Topic 7 question page (Q23)"
+  "hint": "Compare the statement with the definition. Check the subject and any words that make it absolute. Memo p.48 | PDF p.49",
+  "explain": "This process acknowledges that a lack of capacity may be temporary and transient and that individuals lacking capacity should where possible be helped to make their decisions. (Memo p.48 | PDF p.49)",
+  "src": "Memo p.48 | PDF p.49"
  },
  {
   "id": "T7-TF-Q24",
@@ -978,9 +985,9 @@ const QUESTIONS = [
   "type": "tf",
   "q": "All Human Rights Act Articles are relevant to individuals with mental health problems.",
   "correct": true,
-  "hint": "This question comes from the topic question page in the memo — think about which section it tests before you choose.",
-  "explain": "صح — كل مواد قانون حقوق الإنسان مهمة لمرضى الصحة النفسية، والأربع مواد ليهم أهمية خاصة عند تقييد الحريات.",
-  "src": "Transferred from the memo — Topic 7 question page (Q24)"
+  "hint": "Compare the statement with the definition. Check the subject and any words that make it absolute. Memo p.47 | PDF p.48",
+  "explain": "The Human Rights Act 1998 came into full force in the UK in 2000. The Act protects the rights of the individual through a number of Articles. All these Articles are relevant to individuals with mental health problems but where an individual’s freedoms are restricted the following Articles have particular relevance: (Memo p.47 | PDF p.48)",
+  "src": "Memo p.47 | PDF p.48"
  },
  {
   "id": "L-T7-Written-Q25",
@@ -988,9 +995,9 @@ const QUESTIONS = [
   "type": "written",
   "q": "List the four competencies required of mental health nurses.",
   "model": "Understand and apply current legislation in a way that protects vulnerable individuals within their practice. Act within the law when collaboratively working with individuals living with mental health problems. Respect and uphold a mental health service user’s rights in accordance with the law and relevant ethical and regulatory frameworks including taking into account local protocols. Know when to actively share personal information with others when the interests of safety and protection override the need for confidentiality.",
-  "hint": "This question comes from the topic question page in the memo — think about which section it tests before you choose.",
+  "hint": "Start with the main headings, then recall one example for each. Memo pp.46-49 | Topic 7",
   "explain": "Understand and apply current legislation in a way that protects vulnerable individuals within their practice. Act within the law when collaboratively working with individuals living with mental health problems. Respect and uphold a mental health service user’s rights in accordance with the law and relevant ethical and regulatory frameworks including taking into account local protocols. Know when to actively share personal information with others when the interests of safety and protection override the need for confidentiality.",
-  "src": "Transferred from the memo — Topic 7 question page (Q25); model answer from memo p.58, Competencies"
+  "src": "Memo pp.46-49 | Topic 7"
  },
  {
   "id": "L-T7-Written-Q28",
@@ -998,9 +1005,9 @@ const QUESTIONS = [
   "type": "written",
   "q": "Explain the balance the mental health nurse must strike between autonomy and managing risk.",
   "model": "Restricting freedoms does not mean a mental health service user does not have rights; it is quite the opposite. The mental health nurse must know how to balance autonomy against managing risk: decisions may relate to restricting a service user’s freedoms or maintaining such restrictions, and this must be done while respecting and upholding the user’s rights in accordance with the law.",
-  "hint": "This question comes from the topic question page in the memo — think about which section it tests before you choose.",
+  "hint": "Start with the main headings, then recall one example for each. Memo pp.46-49 | Topic 7",
   "explain": "Restricting freedoms does not mean a mental health service user does not have rights; it is quite the opposite. The mental health nurse must know how to balance autonomy against managing risk: decisions may relate to restricting a service user’s freedoms or maintaining such restrictions, and this must be done while respecting and upholding the user’s rights in accordance with the law.",
-  "src": "Transferred from the memo — Topic 7 question page (Q28); model answer from memo p.58, Introduction and Competencies"
+  "src": "Memo pp.46-49 | Topic 7"
  },
  {
   "id": "L-T7-Written-Q29",
@@ -1008,9 +1015,9 @@ const QUESTIONS = [
   "type": "written",
   "q": "Name the three legal frameworks discussed in this lecture and state one key fact about each.",
   "model": "The Human Rights Act 1998, which came into full force in the UK in 2000 and protects individual rights through Articles, with Articles 2, 3, 5, and 8 of particular relevance when freedoms are restricted. The Mental Health Act 1983 for England and Wales, which allows the nurse in certain circumstances to restrict freedoms. The Mental Capacity Act 2005, under which individuals are presumed to have capacity and those lacking capacity are helped where possible to make their decisions through a supportive and transparent process.",
-  "hint": "This question comes from the topic question page in the memo — think about which section it tests before you choose.",
+  "hint": "Start with the main headings, then recall one example for each. Memo pp.46-49 | Topic 7",
   "explain": "The Human Rights Act 1998, which came into full force in the UK in 2000 and protects individual rights through Articles, with Articles 2, 3, 5, and 8 of particular relevance when freedoms are restricted. The Mental Health Act 1983 for England and Wales, which allows the nurse in certain circumstances to restrict freedoms. The Mental Capacity Act 2005, under which individuals are presumed to have capacity and those lacking capacity are helped where possible to make their decisions through a supportive and transparent process.",
-  "src": "Transferred from the memo — Topic 7 question page (Q29); model answer from memo pp.59-60, The Context, Human Rights Act and Mental Capacity Act"
+  "src": "Memo pp.46-49 | Topic 7"
  },
  {
   "id": "L-T7-Written-Q30",
@@ -1018,9 +1025,9 @@ const QUESTIONS = [
   "type": "written",
   "q": "When may the nurse share a patient's personal information with others, and why?",
   "model": "The nurse should actively share personal information with others when the interests of safety and protection override the need for confidentiality, because protecting vulnerable individuals and managing risk can take priority over keeping information confidential.",
-  "hint": "This question comes from the topic question page in the memo — think about which section it tests before you choose.",
+  "hint": "Start with the main headings, then recall one example for each. Memo pp.46-49 | Topic 7",
   "explain": "The nurse should actively share personal information with others when the interests of safety and protection override the need for confidentiality, because protecting vulnerable individuals and managing risk can take priority over keeping information confidential.",
-  "src": "Transferred from the memo — Topic 7 question page (Q30); model answer from memo p.58, Competencies"
+  "src": "Memo pp.46-49 | Topic 7"
  },
  {
   "id": "T7-GEN-01",
@@ -1034,9 +1041,9 @@ const QUESTIONS = [
    "Family wishes only."
   ],
   "correct": 0,
-  "hint": "Review the memo section '1. Introduction' (p.58) — the answer is stated there.",
-  "explain": "قراراتها اليومية لازم تتوافق مع أطر قانونية.",
-  "src": "Memo p.58 — 1. Introduction"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.46 | PDF p.47",
+  "explain": "Mental health nurses on a day-to-day basis have to make practice decisions that must be consistent with a number of legal frameworks. (Memo p.46 | PDF p.47)",
+  "src": "Memo p.46 | PDF p.47"
  },
  {
   "id": "T7-GEN-02",
@@ -1050,9 +1057,9 @@ const QUESTIONS = [
    "Changing diagnoses."
   ],
   "correct": 0,
-  "hint": "Review the memo section '1. Introduction' (p.58) — the answer is stated there.",
-  "explain": "البعد الإضافي: تقييد الحريات أو الحفاظ على التقييدات.",
-  "src": "Memo p.58 — 1. Introduction"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.46 | PDF p.47",
+  "explain": "The added dimension in mental health nursing is that these decisions may relate to either restricting a mental health service user’s freedoms or, where these restrictions are in place, maintaining the use of these restrictions. (Memo p.46 | PDF p.47)",
+  "src": "Memo p.46 | PDF p.47"
  },
  {
   "id": "T7-GEN-03",
@@ -1066,9 +1073,9 @@ const QUESTIONS = [
    "True only for severe problems."
   ],
   "correct": 0,
-  "hint": "Review the memo section '1. Introduction' (p.58) — the answer is stated there.",
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo pp.46-49 | Topic 7",
   "explain": "غلط — العكس تمامًا، المريض ليه حقوق.",
-  "src": "Memo p.58 — 1. Introduction"
+  "src": "Memo pp.46-49 | Topic 7"
  },
  {
   "id": "T7-GEN-04",
@@ -1082,9 +1089,9 @@ const QUESTIONS = [
    "Rest only."
   ],
   "correct": 0,
-  "hint": "Review the memo section '1. Introduction' (p.58) — the answer is stated there.",
-  "explain": "توازن بين الاستقلالية وإدارة المخاطر.",
-  "src": "Memo p.58 — 1. Introduction"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.46 | PDF p.47",
+  "explain": "This does not mean that a mental health user does not have rights — it is quite the opposite — and on this basis it is important that the mental health nurse knows how to balance autonomy against managing risk. (Memo p.46 | PDF p.47)",
+  "src": "Memo p.46 | PDF p.47"
  },
  {
   "id": "T7-GEN-05",
@@ -1098,9 +1105,9 @@ const QUESTIONS = [
    "Sharing gossip."
   ],
   "correct": 0,
-  "hint": "Review the memo section '2. Competencies' (p.58) — the answer is stated there.",
-  "explain": "التصرف في حدود القانون أثناء الشغل التعاوني مع المرضى.",
-  "src": "Memo p.58 — 2. Competencies"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.46 | PDF p.47",
+  "explain": "Act within the law when collaboratively working with individuals living with mental health problems. (Memo p.46 | PDF p.47)",
+  "src": "Memo p.46 | PDF p.47"
  },
  {
   "id": "T7-GEN-06",
@@ -1114,9 +1121,9 @@ const QUESTIONS = [
    "Hospital traditions only."
   ],
   "correct": 0,
-  "hint": "Review the memo section '2. Competencies' (p.58) — the answer is stated there.",
-  "explain": "حسب القانون والأطر الأخلاقية والتنظيمية والبروتوكولات المحلية.",
-  "src": "Memo p.58 — 2. Competencies"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.46 | PDF p.47",
+  "explain": "Respect and uphold a mental health service user’s rights in accordance with the law and relevant ethical and regulatory frameworks including taking into account local protocols. (Memo p.46 | PDF p.47)",
+  "src": "Memo p.46 | PDF p.47"
  },
  {
   "id": "T7-GEN-07",
@@ -1130,9 +1137,9 @@ const QUESTIONS = [
    "Avoids contact."
   ],
   "correct": 0,
-  "hint": "Review the memo section '2. Competencies' (p.58) — the answer is stated there.",
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo pp.46-49 | Topic 7",
   "explain": "حماية الأفراد الضعفاء في الممارسة.",
-  "src": "Memo p.58 — 2. Competencies"
+  "src": "Memo pp.46-49 | Topic 7"
  },
  {
   "id": "T7-GEN-08",
@@ -1146,9 +1153,9 @@ const QUESTIONS = [
    "The nurse is bored."
   ],
   "correct": 0,
-  "hint": "Review the memo section '2. Competencies' (p.58) — the answer is stated there.",
-  "explain": "لما السلامة والحماية أهم من السرية.",
-  "src": "Memo p.58 — 2. Competencies"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.46 | PDF p.47",
+  "explain": "Know when to actively share personal information with others when the interests of safety and protection override the need for confidentiality. (Memo p.46 | PDF p.47)",
+  "src": "Memo p.46 | PDF p.47"
  },
  {
   "id": "T7-GEN-09",
@@ -1162,9 +1169,9 @@ const QUESTIONS = [
    "Local protocols."
   ],
   "correct": 0,
-  "hint": "Review the memo section '3. The Context' (p.59) — the answer is stated there.",
-  "explain": "قانون حقوق الإنسان مش خاص بالرعاية النفسية.",
-  "src": "Memo p.59 — 3. The Context"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.47 | PDF p.48",
+  "explain": "4. The Human Rights Act (Memo p.47 | PDF p.48)",
+  "src": "Memo p.47 | PDF p.48"
  },
  {
   "id": "T7-GEN-10",
@@ -1178,9 +1185,9 @@ const QUESTIONS = [
    "Applied only by doctors."
   ],
   "correct": 0,
-  "hint": "Review the memo section '3. The Context' (p.59) — the answer is stated there.",
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo pp.46-49 | Topic 7",
   "explain": "لازم تفهمها وتشتغل بيها برضه.",
-  "src": "Memo p.59 — 3. The Context"
+  "src": "Memo pp.46-49 | Topic 7"
  },
  {
   "id": "T7-GEN-11",
@@ -1194,9 +1201,9 @@ const QUESTIONS = [
    "Share all information."
   ],
   "correct": 0,
-  "hint": "Review the memo section '3. The Context' (p.59) — the answer is stated there.",
-  "explain": "يسمح بتقييد الحريات في ظروف معينة.",
-  "src": "Memo p.59 — 3. The Context"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.47 | PDF p.48",
+  "explain": "In relation to what is called mental health law, such as the Mental Health Act 1983 for England and Wales, the mental health nurse will work within a framework that allows them in certain circumstances to restrict freedoms. (Memo p.47 | PDF p.48)",
+  "src": "Memo p.47 | PDF p.48"
  },
  {
   "id": "T7-GEN-12",
@@ -1210,9 +1217,9 @@ const QUESTIONS = [
    "Local protocols only."
   ],
   "correct": 0,
-  "hint": "Review the memo section '3. The Context' (p.59) — the answer is stated there.",
-  "explain": "إنجلترا وويلز.",
-  "src": "Memo p.59 — 3. The Context"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.47 | PDF p.48",
+  "explain": "In relation to what is called mental health law, such as the Mental Health Act 1983 for England and Wales, the mental health nurse will work within a framework that allows them in certain circumstances to restrict freedoms. (Memo p.47 | PDF p.48)",
+  "src": "Memo p.47 | PDF p.48"
  },
  {
   "id": "T7-GEN-13",
@@ -1226,9 +1233,9 @@ const QUESTIONS = [
    "Avoid treatment."
   ],
   "correct": 0,
-  "hint": "Review the memo section '3. The Context' (p.59) — the answer is stated there.",
-  "explain": "دعمهم عشان ياخدوا قراراتهم.",
-  "src": "Memo p.59 — 3. The Context"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.47 | PDF p.48",
+  "explain": "They will also work with legal frameworks that support individuals with severe mental problems to make decisions. (Memo p.47 | PDF p.48)",
+  "src": "Memo p.47 | PDF p.48"
  },
  {
   "id": "T7-GEN-14",
@@ -1242,9 +1249,9 @@ const QUESTIONS = [
    "2005."
   ],
   "correct": 0,
-  "hint": "Review the memo section '4. The Human Rights Act' (p.59) — the answer is stated there.",
-  "explain": "فخ: القانون 1998، والتنفيذ الكامل 2000.",
-  "src": "Memo p.59 — 4. The Human Rights Act"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.47 | PDF p.48",
+  "explain": "The Human Rights Act 1998 came into full force in the UK in 2000. The Act protects the rights of the individual through a number of Articles. All these Articles are relevant to individuals with mental health problems but where an individual’s freedoms are restricted the following Articles have particular relevance: (Memo p.47 | PDF p.48)",
+  "src": "Memo p.47 | PDF p.48"
  },
  {
   "id": "T7-GEN-15",
@@ -1258,9 +1265,9 @@ const QUESTIONS = [
    "2005."
   ],
   "correct": 0,
-  "hint": "Review the memo section '4. The Human Rights Act' (p.59) — the answer is stated there.",
-  "explain": "فخ: التنفيذ الكامل سنة 2000 مش 1998.",
-  "src": "Memo p.59 — 4. The Human Rights Act"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.47 | PDF p.48",
+  "explain": "The Human Rights Act 1998 came into full force in the UK in 2000. The Act protects the rights of the individual through a number of Articles. All these Articles are relevant to individuals with mental health problems but where an individual’s freedoms are restricted the following Articles have particular relevance: (Memo p.47 | PDF p.48)",
+  "src": "Memo p.47 | PDF p.48"
  },
  {
   "id": "T7-GEN-16",
@@ -1274,9 +1281,9 @@ const QUESTIONS = [
    "Nursing traditions."
   ],
   "correct": 0,
-  "hint": "Review the memo section '4. The Human Rights Act' (p.59) — the answer is stated there.",
-  "explain": "بيحمي الحقوق بعدة مواد.",
-  "src": "Memo p.59 — 4. The Human Rights Act"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.47 | PDF p.48",
+  "explain": "The Human Rights Act 1998 came into full force in the UK in 2000. The Act protects the rights of the individual through a number of Articles. All these Articles are relevant to individuals with mental health problems but where an individual’s freedoms are restricted the following Articles have particular relevance: (Memo p.47 | PDF p.48)",
+  "src": "Memo p.47 | PDF p.48"
  },
  {
   "id": "T7-GEN-17",
@@ -1290,9 +1297,9 @@ const QUESTIONS = [
    "The right to respect for private and family life."
   ],
   "correct": 0,
-  "hint": "Review the memo section '4. The Human Rights Act' (p.59) — the answer is stated there.",
-  "explain": "المادة 2: الحق في الحياة.",
-  "src": "Memo p.59 — 4. The Human Rights Act"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.47 | PDF p.48",
+  "explain": "The right to life (Article 2). (Memo p.47 | PDF p.48)",
+  "src": "Memo p.47 | PDF p.48"
  },
  {
   "id": "T7-GEN-18",
@@ -1306,9 +1313,9 @@ const QUESTIONS = [
    "The right to respect for private and family life."
   ],
   "correct": 0,
-  "hint": "Review the memo section '4. The Human Rights Act' (p.59) — the answer is stated there.",
-  "explain": "المادة 3: حظر التعذيب.",
-  "src": "Memo p.59 — 4. The Human Rights Act"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.47 | PDF p.48",
+  "explain": "The prohibition of torture (Article 3). (Memo p.47 | PDF p.48)",
+  "src": "Memo p.47 | PDF p.48"
  },
  {
   "id": "T7-GEN-19",
@@ -1322,9 +1329,9 @@ const QUESTIONS = [
    "The right to respect for private and family life."
   ],
   "correct": 0,
-  "hint": "Review the memo section '4. The Human Rights Act' (p.59) — the answer is stated there.",
-  "explain": "المادة 5: الحق في الحرية والأمن.",
-  "src": "Memo p.59 — 4. The Human Rights Act"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.47 | PDF p.48",
+  "explain": "The right to liberty and security (Article 5). (Memo p.47 | PDF p.48)",
+  "src": "Memo p.47 | PDF p.48"
  },
  {
   "id": "T7-GEN-20",
@@ -1338,9 +1345,9 @@ const QUESTIONS = [
    "The right to liberty and security."
   ],
   "correct": 0,
-  "hint": "Review the memo section '4. The Human Rights Act' (p.59) — the answer is stated there.",
-  "explain": "المادة 8: احترام الحياة الخاصة والعائلية.",
-  "src": "Memo p.59 — 4. The Human Rights Act"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.47 | PDF p.48",
+  "explain": "The right to respect for private and family life (Article 8). (Memo p.47 | PDF p.48)",
+  "src": "Memo p.47 | PDF p.48"
  },
  {
   "id": "T7-GEN-21",
@@ -1354,9 +1361,9 @@ const QUESTIONS = [
    "Articles 9, 10, 11, and 12."
   ],
   "correct": 0,
-  "hint": "Review the memo section '4. The Human Rights Act' (p.59) — the answer is stated there.",
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo pp.46-49 | Topic 7",
   "explain": "الأرقام مش متسلسلة: 2 و3 و5 و8.",
-  "src": "Memo p.59 — 4. The Human Rights Act"
+  "src": "Memo pp.46-49 | Topic 7"
  },
  {
   "id": "T7-GEN-22",
@@ -1370,9 +1377,9 @@ const QUESTIONS = [
    "No Act in the memo."
   ],
   "correct": 0,
-  "hint": "Review the memo section 'Mental Capacity Act: lacking capacity' (p.60) — the answer is stated there.",
-  "explain": "قانون الأهلية العقلية 2005.",
-  "src": "Memo p.60 — Mental Capacity Act: lacking capacity"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.47 | PDF p.48",
+  "explain": "5. The Mental Capacity Act (Memo p.47 | PDF p.48)",
+  "src": "Memo p.47 | PDF p.48"
  },
  {
   "id": "T7-GEN-23",
@@ -1386,9 +1393,9 @@ const QUESTIONS = [
    "Permanent lack of capacity."
   ],
   "correct": 0,
-  "hint": "Review the memo section '5. The Mental Capacity Act' (p.59) — the answer is stated there.",
-  "explain": "الأهلية هي الأصل.",
-  "src": "Memo p.59 — 5. The Mental Capacity Act"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.47 | PDF p.48",
+  "explain": "Generally individuals are presumed to have the capacity to make their own decisions, such as: (Memo p.47 | PDF p.48)",
+  "src": "Memo p.47 | PDF p.48"
  },
  {
   "id": "T7-GEN-24",
@@ -1402,9 +1409,9 @@ const QUESTIONS = [
    "Legal frameworks only."
   ],
   "correct": 0,
-  "hint": "Review the memo section '5. The Mental Capacity Act' (p.59) — the answer is stated there.",
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo pp.46-49 | Topic 7",
   "explain": "فهم المعلومات المتعلقة بالقرار.",
-  "src": "Memo p.59 — 5. The Mental Capacity Act"
+  "src": "Memo pp.46-49 | Topic 7"
  },
  {
   "id": "T7-GEN-25",
@@ -1418,9 +1425,9 @@ const QUESTIONS = [
    "Records only."
   ],
   "correct": 0,
-  "hint": "Review the memo section '5. The Mental Capacity Act' (p.59) — the answer is stated there.",
-  "explain": "الاحتفاظ بالمعلومات واستخدامها والموازنة بينها.",
-  "src": "Memo p.59 — 5. The Mental Capacity Act"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.47 | PDF p.48",
+  "explain": "Retain, use and weigh that information in the process of making that decision. (Memo p.47 | PDF p.48)",
+  "src": "Memo p.47 | PDF p.48"
  },
  {
   "id": "T7-GEN-26",
@@ -1434,9 +1441,9 @@ const QUESTIONS = [
    "Share information."
   ],
   "correct": 0,
-  "hint": "Review the memo section '5. The Mental Capacity Act' (p.59) — the answer is stated there.",
-  "explain": "التعبير عن القرار وتوصيله.",
-  "src": "Memo p.59 — 5. The Mental Capacity Act"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.47 | PDF p.48",
+  "explain": "Communicate that decision. (Memo p.47 | PDF p.48)",
+  "src": "Memo p.47 | PDF p.48"
  },
  {
   "id": "T7-GEN-27",
@@ -1450,9 +1457,9 @@ const QUESTIONS = [
    "No help with decisions."
   ],
   "correct": 0,
-  "hint": "Review the memo section 'Mental Capacity Act: lacking capacity' (p.60) — the answer is stated there.",
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo pp.46-49 | Topic 7",
   "explain": "عملية داعمة وشفافة.",
-  "src": "Memo p.60 — Mental Capacity Act: lacking capacity"
+  "src": "Memo pp.46-49 | Topic 7"
  },
  {
   "id": "T7-GEN-28",
@@ -1466,9 +1473,9 @@ const QUESTIONS = [
    "The same as no rights."
   ],
   "correct": 0,
-  "hint": "Review the memo section 'Mental Capacity Act: lacking capacity' (p.60) — the answer is stated there.",
-  "explain": "نقص الأهلية ممكن يكون مؤقت وعابر.",
-  "src": "Memo p.60 — Mental Capacity Act: lacking capacity"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.48 | PDF p.49",
+  "explain": "This process acknowledges that a lack of capacity may be temporary and transient and that individuals lacking capacity should where possible be helped to make their decisions. (Memo p.48 | PDF p.49)",
+  "src": "Memo p.48 | PDF p.49"
  },
  {
   "id": "T7-GEN-29",
@@ -1482,9 +1489,9 @@ const QUESTIONS = [
    "Restricted forever."
   ],
   "correct": 0,
-  "hint": "Review the memo section 'Mental Capacity Act: lacking capacity' (p.60) — the answer is stated there.",
-  "explain": "يتساعدوا على قد ما يمكن ياخدوا قراراتهم.",
-  "src": "Memo p.60 — Mental Capacity Act: lacking capacity"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.48 | PDF p.49",
+  "explain": "This process acknowledges that a lack of capacity may be temporary and transient and that individuals lacking capacity should where possible be helped to make their decisions. (Memo p.48 | PDF p.49)",
+  "src": "Memo p.48 | PDF p.49"
  },
  {
   "id": "T7-GEN-30",
@@ -1498,9 +1505,9 @@ const QUESTIONS = [
    "2005."
   ],
   "correct": 0,
-  "hint": "Review the memo section '3. The Context' (p.59) — the answer is stated there.",
-  "explain": "قانون الصحة النفسية 1983.",
-  "src": "Memo p.59 — 3. The Context"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.47 | PDF p.48",
+  "explain": "In relation to what is called mental health law, such as the Mental Health Act 1983 for England and Wales, the mental health nurse will work within a framework that allows them in certain circumstances to restrict freedoms. (Memo p.47 | PDF p.48)",
+  "src": "Memo p.47 | PDF p.48"
  },
  {
   "id": "T7-GEN-31",
@@ -1514,9 +1521,9 @@ const QUESTIONS = [
    "Mental Health Act 2005."
   ],
   "correct": 0,
-  "hint": "Review the memo section '4. The Human Rights Act' (p.59) — the answer is stated there.",
-  "explain": "فخ السنين: حقوق الإنسان 1998 ونفذ 2000، الصحة النفسية 1983، الأهلية 2005.",
-  "src": "Memo p.59 — 4. The Human Rights Act"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.47 | PDF p.48",
+  "explain": "The Human Rights Act 1998 came into full force in the UK in 2000. The Act protects the rights of the individual through a number of Articles. All these Articles are relevant to individuals with mental health problems but where an individual’s freedoms are restricted the following Articles have particular relevance: (Memo p.47 | PDF p.48)",
+  "src": "Memo p.47 | PDF p.48"
  },
  {
   "id": "T7-GEN-32",
@@ -1524,9 +1531,9 @@ const QUESTIONS = [
   "type": "tf",
   "q": "A mental health service user has rights even when freedoms are restricted.",
   "correct": true,
-  "hint": "Review the memo section '1. Introduction' (p.58) — the answer is stated there.",
+  "hint": "Compare the statement with the definition. Check the subject and any words that make it absolute. Memo pp.46-49 | Topic 7",
   "explain": "صح — التقييد مش معناه مفيش حقوق، العكس تمامًا.",
-  "src": "Memo p.58 — 1. Introduction"
+  "src": "Memo pp.46-49 | Topic 7"
  },
  {
   "id": "T7-GEN-33",
@@ -1534,9 +1541,9 @@ const QUESTIONS = [
   "type": "tf",
   "q": "Practice decisions must be consistent with a number of legal frameworks.",
   "correct": true,
-  "hint": "Review the memo section '1. Introduction' (p.58) — the answer is stated there.",
-  "explain": "صح — دي أول نقطة في الموضوع.",
-  "src": "Memo p.58 — 1. Introduction"
+  "hint": "Compare the statement with the definition. Check the subject and any words that make it absolute. Memo p.46 | PDF p.47",
+  "explain": "Mental health nurses on a day-to-day basis have to make practice decisions that must be consistent with a number of legal frameworks. (Memo p.46 | PDF p.47)",
+  "src": "Memo p.46 | PDF p.47"
  },
  {
   "id": "T7-GEN-34",
@@ -1544,9 +1551,9 @@ const QUESTIONS = [
   "type": "tf",
   "q": "All legal frameworks the nurse works within are specific to mental health care.",
   "correct": false,
-  "hint": "Review the memo section '3. The Context' (p.59) — the answer is stated there.",
+  "hint": "Compare the statement with the definition. Check the subject and any words that make it absolute. Memo pp.46-49 | Topic 7",
   "explain": "غلط — قانون حقوق الإنسان مثال على إطار مش خاص بالرعاية النفسية.",
-  "src": "Memo p.59 — 3. The Context"
+  "src": "Memo pp.46-49 | Topic 7"
  },
  {
   "id": "T7-GEN-35",
@@ -1554,9 +1561,9 @@ const QUESTIONS = [
   "type": "tf",
   "q": "The Mental Health Act 1983 is for England and Wales.",
   "correct": true,
-  "hint": "Review the memo section '3. The Context' (p.59) — the answer is stated there.",
-  "explain": "صح — إنجلترا وويلز.",
-  "src": "Memo p.59 — 3. The Context"
+  "hint": "Compare the statement with the definition. Check the subject and any words that make it absolute. Memo p.47 | PDF p.48",
+  "explain": "In relation to what is called mental health law, such as the Mental Health Act 1983 for England and Wales, the mental health nurse will work within a framework that allows them in certain circumstances to restrict freedoms. (Memo p.47 | PDF p.48)",
+  "src": "Memo p.47 | PDF p.48"
  },
  {
   "id": "T7-GEN-36",
@@ -1564,9 +1571,9 @@ const QUESTIONS = [
   "type": "tf",
   "q": "The Human Rights Act came into full force in 1998.",
   "correct": false,
-  "hint": "Review the memo section '4. The Human Rights Act' (p.59) — the answer is stated there.",
+  "hint": "Compare the statement with the definition. Check the subject and any words that make it absolute. Memo pp.46-49 | Topic 7",
   "explain": "غلط — فخ: القانون 1998 والتنفيذ الكامل 2000.",
-  "src": "Memo p.59 — 4. The Human Rights Act"
+  "src": "Memo pp.46-49 | Topic 7"
  },
  {
   "id": "T7-GEN-37",
@@ -1574,9 +1581,9 @@ const QUESTIONS = [
   "type": "tf",
   "q": "Article 2 is the prohibition of torture.",
   "correct": false,
-  "hint": "Review the memo section '4. The Human Rights Act' (p.59) — the answer is stated there.",
+  "hint": "Compare the statement with the definition. Check the subject and any words that make it absolute. Memo pp.46-49 | Topic 7",
   "explain": "غلط — المادة 2 الحق في الحياة، وحظر التعذيب المادة 3.",
-  "src": "Memo p.59 — 4. The Human Rights Act"
+  "src": "Memo pp.46-49 | Topic 7"
  },
  {
   "id": "T7-GEN-38",
@@ -1584,9 +1591,9 @@ const QUESTIONS = [
   "type": "tf",
   "q": "Article 5 is the right to liberty and security.",
   "correct": true,
-  "hint": "Review the memo section '4. The Human Rights Act' (p.59) — the answer is stated there.",
-  "explain": "صح — المادة 5 الحرية والأمن.",
-  "src": "Memo p.59 — 4. The Human Rights Act"
+  "hint": "Compare the statement with the definition. Check the subject and any words that make it absolute. Memo p.47 | PDF p.48",
+  "explain": "The right to liberty and security (Article 5). (Memo p.47 | PDF p.48)",
+  "src": "Memo p.47 | PDF p.48"
  },
  {
   "id": "T7-GEN-39",
@@ -1594,9 +1601,9 @@ const QUESTIONS = [
   "type": "tf",
   "q": "Only Articles 2, 3, 5, and 8 are relevant to individuals with mental health problems.",
   "correct": false,
-  "hint": "Review the memo section '4. The Human Rights Act' (p.59) — the answer is stated there.",
+  "hint": "Compare the statement with the definition. Check the subject and any words that make it absolute. Memo pp.46-49 | Topic 7",
   "explain": "غلط — كل المواد مهمة، والأربعة ليهم أهمية خاصة عند تقييد الحريات.",
-  "src": "Memo p.59 — 4. The Human Rights Act"
+  "src": "Memo pp.46-49 | Topic 7"
  },
  {
   "id": "T7-GEN-40",
@@ -1604,9 +1611,9 @@ const QUESTIONS = [
   "type": "tf",
   "q": "Capacity requires communicating the decision.",
   "correct": true,
-  "hint": "Review the memo section '5. The Mental Capacity Act' (p.59) — the answer is stated there.",
+  "hint": "Compare the statement with the definition. Check the subject and any words that make it absolute. Memo pp.46-49 | Topic 7",
   "explain": "صح — التعبير عن القرار من قدرات الأهلية.",
-  "src": "Memo p.59 — 5. The Mental Capacity Act"
+  "src": "Memo pp.46-49 | Topic 7"
  },
  {
   "id": "T7-GEN-41",
@@ -1614,9 +1621,9 @@ const QUESTIONS = [
   "type": "tf",
   "q": "The process for individuals lacking capacity is supportive and transparent.",
   "correct": true,
-  "hint": "Review the memo section 'Mental Capacity Act: lacking capacity' (p.60) — the answer is stated there.",
+  "hint": "Compare the statement with the definition. Check the subject and any words that make it absolute. Memo pp.46-49 | Topic 7",
   "explain": "صح — عملية داعمة وشفافة في قانون 2005.",
-  "src": "Memo p.60 — Mental Capacity Act: lacking capacity"
+  "src": "Memo pp.46-49 | Topic 7"
  },
  {
   "id": "T7-GEN-42",
@@ -1624,9 +1631,9 @@ const QUESTIONS = [
   "type": "tf",
   "q": "Confidentiality always overrides safety and protection.",
   "correct": false,
-  "hint": "Review the memo section '2. Competencies' (p.58) — the answer is stated there.",
+  "hint": "Compare the statement with the definition. Check the subject and any words that make it absolute. Memo pp.46-49 | Topic 7",
   "explain": "غلط — لما السلامة والحماية تتغلب، المعلومات بتتشارك.",
-  "src": "Memo p.58 — 2. Competencies"
+  "src": "Memo pp.46-49 | Topic 7"
  },
  {
   "id": "L-T7-GEN-43",
@@ -1634,9 +1641,9 @@ const QUESTIONS = [
   "type": "written",
   "q": "Explain the added dimension in mental health nursing and what it does not mean.",
   "model": "The added dimension is that practice decisions may relate to restricting a mental health service user’s freedoms or, where restrictions are in place, maintaining the use of these restrictions. This does not mean that a mental health user does not have rights; it is quite the opposite, so the nurse must balance autonomy against managing risk.",
-  "hint": "Review the memo section '1. Introduction' (p.58) — the answer is stated there.",
+  "hint": "Start with the main headings, then recall one example for each. Memo p.46 | PDF p.47",
   "explain": "The added dimension is that practice decisions may relate to restricting a mental health service user’s freedoms or, where restrictions are in place, maintaining the use of these restrictions. This does not mean that a mental health user does not have rights; it is quite the opposite, so the nurse must balance autonomy against managing risk.",
-  "src": "Memo p.58 — 1. Introduction"
+  "src": "Memo p.46 | PDF p.47"
  },
  {
   "id": "L-T7-GEN-44",
@@ -1644,9 +1651,9 @@ const QUESTIONS = [
   "type": "written",
   "q": "Describe what happens under the Mental Capacity Act 2005 when an individual lacks capacity.",
   "model": "Where individuals lack capacity there is a supportive and transparent process enshrined within the Mental Capacity Act 2005. This process acknowledges that a lack of capacity may be temporary and transient and that individuals lacking capacity should where possible be helped to make their decisions.",
-  "hint": "Review the memo section 'Mental Capacity Act: lacking capacity' (p.60) — the answer is stated there.",
+  "hint": "Start with the main headings, then recall one example for each. Memo p.48 | PDF p.49",
   "explain": "Where individuals lack capacity there is a supportive and transparent process enshrined within the Mental Capacity Act 2005. This process acknowledges that a lack of capacity may be temporary and transient and that individuals lacking capacity should where possible be helped to make their decisions.",
-  "src": "Memo p.60 — Mental Capacity Act: lacking capacity"
+  "src": "Memo p.48 | PDF p.49"
  }
 ];
 const AM_MCQ = [];
@@ -1654,152 +1661,152 @@ const AM_QA = [
  {
   "id": "T7-CARD-01",
   "q": "What must day-to-day practice decisions be consistent with?",
-  "a": "A number of legal frameworks. قرارات يومية متوافقة مع أطر قانونية.",
-  "src": "Memo p.58 — 1. Introduction"
+  "a": "A number of legal frameworks.\nقرارات يومية متوافقة مع أطر قانونية.",
+  "src": "Memo p.46 | PDF p.47"
  },
  {
   "id": "T7-CARD-02",
   "q": "What is the added dimension in mental health nursing?",
-  "a": "Decisions may relate to restricting a service user’s freedoms, or maintaining such restrictions where they are in place. تقييد الحريات أو الحفاظ على التقييد.",
-  "src": "Memo p.58 — 1. Introduction"
+  "a": "Decisions may relate to restricting a service user’s freedoms, or maintaining such restrictions where they are in place.\nتقييد الحريات أو الحفاظ على التقييد.",
+  "src": "Memo p.46 | PDF p.47"
  },
  {
   "id": "T7-CARD-03",
   "q": "Trap: does restricting freedoms mean the user has no rights?",
-  "a": "No, it is quite the opposite; the nurse must balance autonomy against managing risk. المريض ليه حقوق، والموازنة هي الأساس.",
-  "src": "Memo p.58 — 1. Introduction"
+  "a": "No, it is quite the opposite; the nurse must balance autonomy against managing risk.\nالمريض ليه حقوق، والموازنة هي الأساس.",
+  "src": "Memo p.46 | PDF p.47"
  },
  {
   "id": "T7-CARD-04",
   "q": "List the four competencies of mental health nurses.",
-  "a": "Understand and apply current legislation protecting vulnerable individuals; act within the law collaboratively; respect and uphold rights per law, ethical and regulatory frameworks and local protocols; know when to share information when safety overrides confidentiality. أربع كفاءات.",
-  "src": "Memo p.58 — 2. Competencies"
+  "a": "Understand and apply current legislation protecting vulnerable individuals; act within the law collaboratively; respect and uphold rights per law, ethical and regulatory frameworks and local protocols; know when to share information when safety overrides confidentiality.\nأربع كفاءات.",
+  "src": "Memo pp.46-49 | Topic 7"
  },
  {
   "id": "T7-CARD-05",
   "q": "When may personal information be shared?",
-  "a": "When the interests of safety and protection override the need for confidentiality. لما السلامة أهم من السرية.",
-  "src": "Memo p.58 — 2. Competencies"
+  "a": "When the interests of safety and protection override the need for confidentiality.\nلما السلامة أهم من السرية.",
+  "src": "Memo p.46 | PDF p.47"
  },
  {
   "id": "T7-CARD-06",
   "q": "Are all legal frameworks specific to mental health care?",
-  "a": "No. The Human Rights Act is an example of a framework not specific to mental health care, but the nurse must still understand and work with it. مش كلها خاصة بالرعاية النفسية.",
-  "src": "Memo p.59 — 3. The Context"
+  "a": "No. The Human Rights Act is an example of a framework not specific to mental health care, but the nurse must still understand and work with it.\nمش كلها خاصة بالرعاية النفسية.",
+  "src": "Memo pp.46-49 | Topic 7"
  },
  {
   "id": "T7-CARD-07",
   "q": "Mental Health Act 1983?",
-  "a": "For England and Wales; it allows the mental health nurse in certain circumstances to restrict freedoms. إنجلترا وويلز، وتقييد في ظروف معينة.",
-  "src": "Memo p.59 — 3. The Context"
+  "a": "For England and Wales; it allows the mental health nurse in certain circumstances to restrict freedoms.\nإنجلترا وويلز، وتقييد في ظروف معينة.",
+  "src": "Memo p.47 | PDF p.48"
  },
  {
   "id": "T7-CARD-08",
   "q": "What other frameworks does the nurse work with?",
-  "a": "Legal frameworks that support individuals with severe mental problems to make decisions. دعم اتخاذ القرار.",
-  "src": "Memo p.59 — 3. The Context"
+  "a": "Legal frameworks that support individuals with severe mental problems to make decisions.\nدعم اتخاذ القرار.",
+  "src": "Memo p.47 | PDF p.48"
  },
  {
   "id": "T7-CARD-09",
   "q": "Trap: Human Rights Act years?",
-  "a": "The Human Rights Act 1998 came into full force in the UK in 2000. القانون 1998 والتنفيذ الكامل 2000.",
-  "src": "Memo p.59 — 4. The Human Rights Act"
+  "a": "The Human Rights Act 1998 came into full force in the UK in 2000.\nالقانون 1998 والتنفيذ الكامل 2000.",
+  "src": "Memo p.47 | PDF p.48"
  },
  {
   "id": "T7-CARD-10",
   "q": "Article 2?",
-  "a": "The right to life. الحق في الحياة.",
-  "src": "Memo p.59 — 4. The Human Rights Act"
+  "a": "The right to life.\nالحق في الحياة.",
+  "src": "Memo p.47 | PDF p.48"
  },
  {
   "id": "T7-CARD-11",
   "q": "Article 3?",
-  "a": "The prohibition of torture. حظر التعذيب.",
-  "src": "Memo p.59 — 4. The Human Rights Act"
+  "a": "The prohibition of torture.\nحظر التعذيب.",
+  "src": "Memo p.47 | PDF p.48"
  },
  {
   "id": "T7-CARD-12",
   "q": "Article 5?",
-  "a": "The right to liberty and security. الحق في الحرية والأمن.",
-  "src": "Memo p.59 — 4. The Human Rights Act"
+  "a": "The right to liberty and security.\nالحق في الحرية والأمن.",
+  "src": "Memo p.47 | PDF p.48"
  },
  {
   "id": "T7-CARD-13",
   "q": "Article 8?",
-  "a": "The right to respect for private and family life. احترام الحياة الخاصة والعائلية.",
-  "src": "Memo p.59 — 4. The Human Rights Act"
+  "a": "The right to respect for private and family life.\nاحترام الحياة الخاصة والعائلية.",
+  "src": "Memo p.47 | PDF p.48"
  },
  {
   "id": "T7-CARD-14",
   "q": "Which Articles have particular relevance when freedoms are restricted?",
-  "a": "Articles 2, 3, 5, and 8; all Articles are relevant, these have particular relevance. الأرقام مش متسلسلة.",
-  "src": "Memo p.59 — 4. The Human Rights Act"
+  "a": "Articles 2, 3, 5, and 8; all Articles are relevant, these have particular relevance.\nالأرقام مش متسلسلة.",
+  "src": "Memo p.47 | PDF p.48"
  },
  {
   "id": "T7-CARD-15",
   "q": "Mental Capacity Act year?",
-  "a": "2005. قانون الأهلية العقلية 2005.",
-  "src": "Memo p.60 — Mental Capacity Act: lacking capacity"
+  "a": "2005.\nقانون الأهلية العقلية 2005.",
+  "src": "Memo p.48 | PDF p.49"
  },
  {
   "id": "T7-CARD-16",
   "q": "What does the Mental Capacity Act presume?",
-  "a": "Generally individuals are presumed to have the capacity to make their own decisions. الأهلية هي الأصل.",
-  "src": "Memo p.59 — 5. The Mental Capacity Act"
+  "a": "Generally individuals are presumed to have the capacity to make their own decisions.\nالأهلية هي الأصل.",
+  "src": "Memo p.47 | PDF p.48"
  },
  {
   "id": "T7-CARD-17",
   "q": "What abilities does capacity require?",
-  "a": "Understand information relevant to the decision; retain, use and weigh that information; communicate that decision. فهم واحتفاظ وموازنة وتعبير.",
-  "src": "Memo p.59 — 5. The Mental Capacity Act"
+  "a": "Understand information relevant to the decision; retain, use and weigh that information; communicate that decision.\nفهم واحتفاظ وموازنة وتعبير.",
+  "src": "Memo p.47 | PDF p.48"
  },
  {
   "id": "T7-CARD-18",
   "q": "What if an individual lacks capacity?",
-  "a": "A supportive and transparent process under the Mental Capacity Act 2005; lack of capacity may be temporary and transient, and individuals should where possible be helped to make their decisions. ساعد المريض يقرر.",
-  "src": "Memo p.60 — Mental Capacity Act: lacking capacity"
+  "a": "A supportive and transparent process under the Mental Capacity Act 2005; lack of capacity may be temporary and transient, and individuals should where possible be helped to make their decisions.\nساعد المريض يقرر.",
+  "src": "Memo p.48 | PDF p.49"
  },
  {
   "id": "T7-CARD-19",
   "q": "Trap: is lack of capacity permanent?",
-  "a": "No. It may be temporary and transient. ممكن يكون مؤقت ويتغير.",
-  "src": "Memo p.60 — Mental Capacity Act: lacking capacity"
+  "a": "No. It may be temporary and transient.\nممكن يكون مؤقت ويتغير.",
+  "src": "Memo pp.46-49 | Topic 7"
  },
  {
   "id": "T7-CARD-20",
   "q": "The three legal frameworks and one fact each?",
-  "a": "Human Rights Act 1998 (in force 2000, Articles 2, 3, 5, 8); Mental Health Act 1983 (England and Wales, restrict freedoms); Mental Capacity Act 2005 (capacity presumed, may be temporary). تلات أطر بسنينهم.",
-  "src": "Memo pp.59-60 — Context, Human Rights Act, Mental Capacity Act"
+  "a": "Human Rights Act 1998 (in force 2000, Articles 2, 3, 5, 8); Mental Health Act 1983 (England and Wales, restrict freedoms); Mental Capacity Act 2005 (capacity presumed, may be temporary).\nتلات أطر بسنينهم.",
+  "src": "Memo pp.46-49 | Topic 7"
  },
  {
   "id": "T7-CARD-21",
   "q": "Years map: 1983, 1998, 2000, 2005?",
-  "a": "1983 Mental Health Act; 1998 Human Rights Act; 2000 Human Rights Act in full force; 2005 Mental Capacity Act. احفظ السنة مع القانون.",
-  "src": "Memo pp.59-60 — Legal frameworks"
+  "a": "1983 Mental Health Act; 1998 Human Rights Act; 2000 Human Rights Act in full force; 2005 Mental Capacity Act.\nاحفظ السنة مع القانون.",
+  "src": "Memo p.47 | PDF p.48"
  },
  {
   "id": "T7-CARD-22",
   "q": "Competency: legislation and vulnerable individuals?",
-  "a": "Understand and apply current legislation in a way that protects vulnerable individuals within practice. حماية الضعفاء بالتشريع.",
-  "src": "Memo p.58 — 2. Competencies"
+  "a": "Understand and apply current legislation in a way that protects vulnerable individuals within practice.\nحماية الضعفاء بالتشريع.",
+  "src": "Memo p.46 | PDF p.47"
  },
  {
   "id": "T7-CARD-23",
   "q": "Competency: rights, frameworks and protocols?",
-  "a": "Respect and uphold rights in accordance with the law and relevant ethical and regulatory frameworks, including local protocols. حقوق حسب القانون والبروتوكولات المحلية.",
-  "src": "Memo p.58 — 2. Competencies"
+  "a": "Respect and uphold rights in accordance with the law and relevant ethical and regulatory frameworks, including local protocols.\nحقوق حسب القانون والبروتوكولات المحلية.",
+  "src": "Memo p.46 | PDF p.47"
  },
  {
   "id": "T7-CARD-24",
   "q": "Balance autonomy against managing risk — in one line?",
-  "a": "Respect the user’s rights and autonomy while restricting freedoms only within the law to manage risk. لا حرية تضر ولا تقييد زيادة.",
-  "src": "Memo p.58 — 1. Introduction"
+  "a": "Respect the user’s rights and autonomy while restricting freedoms only within the law to manage risk.\nلا حرية تضر ولا تقييد زيادة.",
+  "src": "Memo pp.46-49 | Topic 7"
  },
  {
   "id": "T7-CARD-25",
   "q": "Summary of the topic?",
-  "a": "The law protects the patient’s rights and at the same time allows restricting freedom in certain circumstances legally; know the four competencies and the three frameworks. القانون حماية وتقييد قانوني معًا.",
-  "src": "Memo p.64 — Topic summary"
+  "a": "The law protects the patient’s rights and at the same time allows restricting freedom in certain circumstances legally; know the four competencies and the three frameworks.\nالقانون حماية وتقييد قانوني معًا.",
+  "src": "Memo pp.46-49 | Topic 7"
  }
 ];
 
@@ -1874,7 +1881,7 @@ const ROUNDS_DATA = {"module":1,"groups":[]};
 const FC_SECTIONS = [
   {name:"Define / Short notes", cards: QUESTIONS.filter(q=>q.type==="written" && q.id[0]==="D").map(q=>({id:q.id, q:q.q, qHtml:esc(q.q), aHtml:'<div class="ans-box"><div class="ans-label">✅ الإجابة النموذجية</div><p style="white-space:pre-line;">'+esc(q.model)+'</p></div>', sec:"Define / Short notes", src:q.src, special:false}))},
   {name:"List / Enumerate", cards: QUESTIONS.filter(q=>q.type==="written" && q.id[0]==="L").map(q=>({id:q.id, q:q.q, qHtml:esc(q.q), aHtml:'<div class="ans-box"><div class="ans-label">✅ الإجابة النموذجية</div><p style="white-space:pre-line;">'+esc(q.model)+'</p></div>', sec:"List / Enumerate", src:q.src, special:false}))},
-  {name:"Flashcards", cards: AM_QA.map(item=>({id:item.id, q:item.q, qHtml:esc(item.q), aHtml:'<div class="ans-box"><div class="ans-label">✅ الإجابة</div><p style="white-space:pre-line;">'+esc(item.a)+'</p></div>', sec:"Flashcards", src:item.src, special:true}))},
+  {name:"Flashcards", cards: AM_QA.map(item=>({id:item.id, q:item.q, qHtml:esc(item.q), aHtml:'<div class="ans-box"><div class="ans-label">✅ الإجابة</div><p style="white-space:pre-line;">'+esc(item.a)+'</p>'+(item.badge?'<div dir=rtl style="color:#76213b;background:#faf1de;padding:8px;font-size:13px">'+esc(item.badge)+'</div>':'')+'</div>', sec:"Flashcards", src:item.src, special:true}))},
 ];;
 const allFcCards = [];
 FC_SECTIONS.forEach((sec, si) => sec.cards.forEach(c => allFcCards.push({...c, secIdx: si})));
@@ -2110,10 +2117,16 @@ function renderFcCard(){
   fcFlipped = false;
   $('flashcard').classList.remove('flipped');
   $('mark-row').classList.add('hidden');
-  $('fc-qnum').textContent = c.id.toUpperCase();
+  $('fc-qnum').textContent = 'الباب 7   •   ' + (fcIdx+1) + ' من ' + fcQueue.length;
   $('fc-qtitle').innerHTML = c.qHtml;
   $('fc-src').innerHTML = srcTag(c.src, c.special);
   $('fc-answer').innerHTML = c.aHtml;
+ const studyAnswer = $('fc-answer').querySelector('p');
+ if(c.special && studyAnswer && studyAnswer.textContent.includes('\n')){
+ const [english,...rest] = studyAnswer.textContent.split('\n');
+ studyAnswer.textContent=english;studyAnswer.dir='ltr';
+ const extra=document.createElement('p');extra.dir='rtl';extra.textContent=rest.join(' ');studyAnswer.after(extra);
+ }
   $('card-sec').textContent = c.sec;
   $('card-ext').classList.add('hidden');
   $('card-review').classList.toggle('hidden', !reviewIds.has(c.id));
